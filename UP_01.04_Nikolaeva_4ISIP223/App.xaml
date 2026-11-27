@@ -4,6 +4,7 @@
              xmlns:local="clr-namespace:UP_01._04_Nikolaeva_4ISIP223"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary Source="/DictionaryStyle.xaml"/>
+        
     </Application.Resources>
 </Application>
