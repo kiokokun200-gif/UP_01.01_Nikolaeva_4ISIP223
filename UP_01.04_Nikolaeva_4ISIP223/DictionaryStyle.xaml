@@ -5,5 +5,12 @@
         <Setter Property="Background" Value="White"/>
         
     </Style>
-    
+
+    <Style TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20"/>
+
+    </Style>
+
+
+
 </ResourceDictionary>
