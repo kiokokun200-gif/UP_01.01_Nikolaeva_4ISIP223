@@ -9,7 +9,7 @@
       Title="ProductsPage">
 
     <Grid>
-        <ListBox x:Name="ListBoxProducts" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch" >
+        <ListBox x:Name="ListBoxProducts" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" >
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid>
@@ -36,7 +36,7 @@
                             <ColumnDefinition Width="auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <Image Source="{Binding CoverPath}" Width="150" Margin="10"/>
+                        <Image Source="{Binding ImagePath}" Width="150" Margin="10"/>
 
                         <StackPanel Grid.Column="1">
                             <StackPanel Orientation="Horizontal">
@@ -46,7 +46,7 @@
                                 
                             </StackPanel>
 
-                            <TextBlock Text="{Binding Description, StringFormat=Описание: {0}}"/>
+                            <TextBlock Text="{Binding Description, StringFormat=Описание товара: {0}}"  TextWrapping="Wrap"/>
                             <TextBlock Text="{Binding Manufacturer.Name, StringFormat=Производитель: {0}}"/>
                             <TextBlock Text="{Binding Supplier.Name, StringFormat=Поставщик: {0}}"/>
                             <StackPanel Orientation="Horizontal">

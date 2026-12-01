@@ -23,6 +23,22 @@ namespace UP_01._04_Nikolaeva_4ISIP223
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = UserData.currentUser;
+        }
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            if (e.Content is Page page && !string.IsNullOrEmpty(page.Title))
+                this.Title = page.Title;
+            bool isAuth = MainFrame.Content is Pages.AuthPage;
+            GridFIOBack.Visibility = isAuth ? Visibility.Collapsed : Visibility.Visible;
+            DataContext = UserData.currentUser;
+        }
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrame.CanGoBack)
+            {
+                MainFrame.GoBack();
+            }
         }
     }
 }

@@ -41,6 +41,8 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
                 return;
             }
             MessageHelper.ShowInfo("Успешный вход");
+            TxtBoxLogin.Clear();
+            Password.Clear();
             
             NavigationService.Navigate(new ProductsPage());
         }
