@@ -17,26 +17,26 @@ namespace UP_01._04_Nikolaeva_4ISIP223
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Product()
         {
-            this.OrderProduct = new HashSet<OrderProduct>();
+            this.ProductOrder = new HashSet<ProductOrder>();
         }
     
         public int ID { get; set; }
-        public string Articl { get; set; }
+        public string Article { get; set; }
         public string Name { get; set; }
-        public string UnitMeasurement { get; set; }
-        public int Price { get; set; }
-        public int SupplierID { get; set; }
-        public int ManufacturerID { get; set; }
-        public int CategoryID { get; set; }
+        public string UnitOfMeasurement { get; set; }
+        public decimal Price { get; set; }
+        public int SupplierId { get; set; }
+        public int ManufacturerId { get; set; }
+        public int ProductCategoryId { get; set; }
         public int Discount { get; set; }
-        public int QuantityStock { get; set; }
+        public int QuntityInStock { get; set; }
         public string Description { get; set; }
         public string CoverPath { get; set; }
     
         public virtual Manufacturer Manufacturer { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
         public virtual ProductCategory ProductCategory { get; set; }
         public virtual Supplier Supplier { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ProductOrder> ProductOrder { get; set; }
     }
 }

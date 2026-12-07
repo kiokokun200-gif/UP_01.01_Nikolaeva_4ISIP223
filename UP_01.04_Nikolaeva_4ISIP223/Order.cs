@@ -17,21 +17,22 @@ namespace UP_01._04_Nikolaeva_4ISIP223
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Order()
         {
-            this.OrderProduct = new HashSet<OrderProduct>();
+            this.ProductOrder = new HashSet<ProductOrder>();
         }
     
         public int ID { get; set; }
+        public string Article { get; set; }
         public System.DateTime DateOrder { get; set; }
         public System.DateTime DateDelivery { get; set; }
-        public int PickupPointID { get; set; }
-        public int UserID { get; set; }
-        public int Code { get; set; }
-        public int OrderStatusID { get; set; }
+        public int PickupPointsId { get; set; }
+        public int ClientId { get; set; }
+        public int CodeObtaining { get; set; }
+        public int StatusId { get; set; }
     
         public virtual OrderStatus OrderStatus { get; set; }
         public virtual PickupPoint PickupPoint { get; set; }
         public virtual User User { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
+        public virtual ICollection<ProductOrder> ProductOrder { get; set; }
     }
 }

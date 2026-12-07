@@ -21,7 +21,7 @@ namespace UP_01._04_Nikolaeva_4ISIP223
         }
     
         public int ID { get; set; }
-        public int RoleID { get; set; }
+        public int RoleId { get; set; }
         public string LastName { get; set; }
         public string FirstName { get; set; }
         public string MiddleName { get; set; }

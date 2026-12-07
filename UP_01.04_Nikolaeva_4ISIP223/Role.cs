@@ -21,7 +21,7 @@ namespace UP_01._04_Nikolaeva_4ISIP223
         }
     
         public int ID { get; set; }
-        public string RoleName { get; set; }
+        public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<User> User { get; set; }

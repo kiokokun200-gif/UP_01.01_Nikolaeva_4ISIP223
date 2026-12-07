@@ -13,10 +13,10 @@ namespace UP_01._04_Nikolaeva_4ISIP223
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class ShoesEntities2 : DbContext
+    public partial class ShoesEntities3 : DbContext
     {
-        public ShoesEntities2()
-            : base("name=ShoesEntities2")
+        public ShoesEntities3()
+            : base("name=ShoesEntities3")
         {
         }
     
@@ -27,11 +27,11 @@ namespace UP_01._04_Nikolaeva_4ISIP223
     
         public virtual DbSet<Manufacturer> Manufacturer { get; set; }
         public virtual DbSet<Order> Order { get; set; }
-        public virtual DbSet<OrderProduct> OrderProduct { get; set; }
         public virtual DbSet<OrderStatus> OrderStatus { get; set; }
         public virtual DbSet<PickupPoint> PickupPoint { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<ProductCategory> ProductCategory { get; set; }
+        public virtual DbSet<ProductOrder> ProductOrder { get; set; }
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
         public virtual DbSet<User> User { get; set; }

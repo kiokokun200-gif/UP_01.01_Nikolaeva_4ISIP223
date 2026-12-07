@@ -12,12 +12,12 @@ namespace UP_01._04_Nikolaeva_4ISIP223
     using System;
     using System.Collections.Generic;
     
-    public partial class OrderProduct
+    public partial class ProductOrder
     {
         public int ID { get; set; }
-        public int OrderID { get; set; }
-        public int ProductID { get; set; }
+        public int ProductId { get; set; }
         public int Quantity { get; set; }
+        public int OrderId { get; set; }
     
         public virtual Order Order { get; set; }
         public virtual Product Product { get; set; }

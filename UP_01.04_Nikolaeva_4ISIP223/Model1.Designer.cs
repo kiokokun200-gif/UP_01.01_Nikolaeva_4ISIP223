@@ -1,4 +1,4 @@
-﻿// Создание кода T4 для модели "D:\UP_01.01_Nikolaeva_4ISIP223\kiokokun200-gif\UP_01.01_Nikolaeva_4ISIP223\UP_01.04_Nikolaeva_4ISIP223\Model1.edmx" включено. 
+﻿// Создание кода T4 для модели "C:\Users\234794\source\repos\kiokokun200-gif\UP_01.01_Nikolaeva_4ISIP223\UP_01.04_Nikolaeva_4ISIP223\Model1.edmx" включено. 
 // Чтобы включить формирование кода прежних версий, измените значение свойства "Стратегия создания кода" конструктора
 // на "Legacy ObjectContext". Это свойство доступно в окне "Свойства", если модель
 // открыта в конструкторе.

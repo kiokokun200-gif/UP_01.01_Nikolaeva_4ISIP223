@@ -20,7 +20,7 @@ namespace UP_01._04_Nikolaeva_4ISIP223
         }
 
         public bool DiscountOver15 => Discount > 15;
-        public bool IsOutOfStock => QuantityStock <= 0;
+        public bool IsOutOfStock => QuntityInStock <= 0;
         public bool HasDiscount => Discount > 0;
 
         public decimal FinalPrice => Price - (Price * (Discount / 100m));

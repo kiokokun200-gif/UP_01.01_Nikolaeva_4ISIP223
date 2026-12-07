@@ -9,24 +9,49 @@
       Title="ProductsPage">
 
     <Grid>
-        <ListBox x:Name="ListBoxProducts" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" >
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10">
+            <!--<Button x:Name="BtnOrders" Content="Заказы" Margin="0 0 10 0" Click="BtnOrders_Click" />-->
+            <Button x:Name="BtnAddProduct" Content="Добавить продукт" Width="200"  Click="BtnAddProduct_Click" Style="{StaticResource BtnAkcent}"/>
+        </StackPanel>
+
+
+        <StackPanel Grid.Row="1" x:Name="StackSearch" Orientation="Horizontal" Margin="10" Style="{StaticResource DopFon}">
+            <TextBlock Text="Поиск "/>
+            <TextBox x:Name="TxtBoxSearch" Width="150" Margin="5 0" TextChanged="TxtBoxSearch_TextChanged"/>
+            <TextBlock Text="Сортировка " Margin="10 0"/>
+            <ComboBox x:Name="ComboSort" Width="250" SelectionChanged="ComboSort_SelectionChanged" />
+            <TextBlock Text="Фильтрация по поставщику"  Margin="10 0"/>
+            <ComboBox x:Name="ComboFiltr" Width="150" SelectionChanged="ComboSort_SelectionChanged"/>
+        </StackPanel>
+
+
+        <ListBox Margin="10" Grid.Row="2" x:Name="ListBoxProducts" d:ItemsSource="{d:SampleData ItemCount=5}" 
+                 HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 MouseDoubleClick="ListBoxProducts_MouseDoubleClick">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid>
                         <Grid.Style>
                             <Style TargetType="Grid">
-                                
+
 
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding DiscountOver15}" Value="True">
-                                        <Setter Property="Background" Value="#2E8B57"/>
+                                        <Setter Property="Background" Value="#FFDEAD"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
-                                        <Setter Property="Background" Value="#FF6BAFED"/>
+                                        <Setter Property="Background" Value="#FF80BDFD"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                            
+
                         </Grid.Style>
 
 
@@ -40,13 +65,13 @@
 
                         <StackPanel Grid.Column="1">
                             <StackPanel Orientation="Horizontal">
-                                
+
                                 <TextBlock Text="{Binding ProductCategory.Name, StringFormat={}{0} | }" FontWeight="Bold"/>
                                 <TextBlock Text="{Binding Name}" FontWeight="Bold" Margin="10 0"/>
-                                
+
                             </StackPanel>
 
-                            <TextBlock Text="{Binding Description, StringFormat=Описание товара: {0}}"  TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Description, StringFormat=Описание: {0}}" TextWrapping="Wrap"/>
                             <TextBlock Text="{Binding Manufacturer.Name, StringFormat=Производитель: {0}}"/>
                             <TextBlock Text="{Binding Supplier.Name, StringFormat=Поставщик: {0}}"/>
                             <StackPanel Orientation="Horizontal">
@@ -58,32 +83,31 @@
                                             <Setter Property="Visibility" Value="Visible"/>
 
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding HasDiscount}" Value="False"> 
+                                                <DataTrigger Binding="{Binding HasDiscount}" Value="False">
                                                     <Setter Property="Visibility" Value="Collapsed"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
 
                                         </Style>
                                     </TextBlock.Style>
-                                    
+
                                 </TextBlock>
 
-                                <TextBlock Text="{Binding FinalPrice}" FontSize="20" Margin="10 0"/>
+                                <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:F2}}" FontSize="20" Margin="10 0"/>
 
 
                             </StackPanel>
-                            <TextBlock Text="{Binding UnitMeasurement, StringFormat=Единица измерения: {0}}"/>
-                            <TextBlock Text="{Binding QuantityStock, StringFormat=Количество на складе: {0}}"/>
-                            
+                            <TextBlock Text="{Binding UnitOfMeasurement, StringFormat=Единица измерения: {0}}"/>
+                            <TextBlock Text="{Binding QuntityInStock, StringFormat=Количество на складе: {0}}"/>
+
                         </StackPanel>
 
                         <TextBlock Text="{Binding Discount, StringFormat={}{0} % }" VerticalAlignment="Center" Grid.Column="2"/>
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>
-       
+
         </ListBox>
-        
-        
+
     </Grid>
 </Page>

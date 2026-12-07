@@ -21,10 +21,7 @@ namespace UP_01._04_Nikolaeva_4ISIP223
         }
     
         public int ID { get; set; }
-        public double Index { get; set; }
-        public string City { get; set; }
-        public string Street { get; set; }
-        public Nullable<int> Build { get; set; }
+        public string Address { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Order> Order { get; set; }
