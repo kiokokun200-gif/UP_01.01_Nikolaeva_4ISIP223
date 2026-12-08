@@ -34,19 +34,16 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
         {
             if (UserData.isAdmin)
             {
-                //BtnOrders.Visibility = Visibility.Visible;
                 BtnAddProduct.Visibility = Visibility.Visible;
                 StackSearch.Visibility = Visibility.Visible;
             }
             else if (UserData.isMen)
             {
-                //BtnOrders.Visibility = Visibility.Visible;
                 BtnAddProduct.Visibility = Visibility.Collapsed;
                 StackSearch.Visibility = Visibility.Visible;
             }
             else
             {
-                //BtnOrders.Visibility = Visibility.Collapsed;
                 BtnAddProduct.Visibility = Visibility.Collapsed;
                 StackSearch.Visibility = Visibility.Collapsed;
             }
@@ -113,11 +110,6 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
         }
 
 
-
-        //private void BtnOrders_Click(object sender, RoutedEventArgs e)
-        //{
-        //    NavigationService.Navigate(new OrderPage());
-        //}
 
         private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {

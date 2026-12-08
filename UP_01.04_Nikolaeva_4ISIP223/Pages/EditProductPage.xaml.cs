@@ -32,6 +32,7 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
         public EditProductPage(Product product = null)
         {
             InitializeComponent();
+            LoadDate();
             if (product != null)
             {
                 _product = product;
@@ -75,6 +76,8 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
                 using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
                 {
                     bitmap.BeginInit();
+                    bitmap.DecodePixelWidth = 300;
+                    bitmap.DecodePixelHeight = 200;
                     bitmap.CacheOption = BitmapCacheOption.OnLoad;
                     bitmap.StreamSource = stream;
                     bitmap.EndInit();
