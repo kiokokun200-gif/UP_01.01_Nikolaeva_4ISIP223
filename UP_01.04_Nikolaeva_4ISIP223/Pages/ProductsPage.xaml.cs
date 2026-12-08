@@ -120,6 +120,11 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
             }
         }
 
+        private void BtnOrders_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrderPage());
+        }
+
         private void SearchSort()
         {
             List<Product> selectedProducts = _products?.ToList();

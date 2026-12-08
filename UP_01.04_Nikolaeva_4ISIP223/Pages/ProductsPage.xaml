@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:UP_01._04_Nikolaeva_4ISIP223.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ProductsPage" IsVisibleChanged="Page_IsVisibleChanged">
+      Title="Каталог товаров" IsVisibleChanged="Page_IsVisibleChanged">
 
     <Grid>
 
@@ -17,6 +17,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10">
+            <Button x:Name="BtnOrders" Content="Заказы" Margin="0 0 10 0" Click="BtnOrders_Click" />
             <Button x:Name="BtnAddProduct" Content="Добавить продукт" Width="200"  Click="BtnAddProduct_Click" Style="{StaticResource BtnAkcent}"/>
         </StackPanel>
 
@@ -76,9 +77,9 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Цена: "/>
 
-                                <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}" Foreground="Red" FontSize="20" TextDecorations="Strikethrough">
+                                <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}"   Foreground="Red" TextDecorations="Strikethrough">
                                     <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                             <Setter Property="Visibility" Value="Visible"/>
 
                                             <Style.Triggers>
