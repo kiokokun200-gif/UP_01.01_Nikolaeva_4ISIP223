@@ -5,21 +5,28 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 
-namespace UP_01._04_Nikolaeva_4ISIP223
+namespace ShoesLibrary
 {
     public static class MessageHelper
     {
-        public static void ShowInfo(string message) 
+        public static void ShowInfo(string message)
         {
             MessageBox.Show(message, "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-        public static void ShowError(string message) 
-        { 
+
+        public static void ShowError(string message)
+        {
             MessageBox.Show(message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+
         public static void ShowWarning(string message)
         {
             MessageBox.Show(message, "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        public static bool ShowConfirm(string message)
+        {
+            return MessageBox.Show(message, "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
         }
     }
 }

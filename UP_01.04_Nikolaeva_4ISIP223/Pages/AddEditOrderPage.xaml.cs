@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ShoesLibrary;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -34,9 +35,10 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
             }
             else
             {
-                _order = new Order();
+                _order = new Order() { DateOrder = DateTime.Now, DateDelivery = DateTime.Now.AddDays(2) }; 
                 isNew = true;
                 Title = "Добавление товара";
+                BtnDelete.Visibility = Visibility.Collapsed;
 
             }
             DataContext = _order;
@@ -54,9 +56,15 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
                 MessageHelper.ShowError("Заполните все поля");
                 return;
             }
+            
 
             DateTime orderDate = (DateTime)DatePickOrder.SelectedDate;
             DateTime deliveryDate = (DateTime)DatePickDelivery.SelectedDate;
+            if (deliveryDate <= orderDate)
+            {
+                MessageHelper.ShowError("Дата доставки не может быть раньше даты заказа");
+                return;
+            }
             OrderStatus status = ComboStatuses.SelectedItem as OrderStatus;
             PickupPoint pickupPoint = ComboAddress.SelectedItem as PickupPoint;
 

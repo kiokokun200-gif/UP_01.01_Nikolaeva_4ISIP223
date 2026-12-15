@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36811.4 d17.14
+VisualStudioVersion = 17.14.36811.4
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UP_01.04_Nikolaeva_4ISIP223", "UP_01.04_Nikolaeva_4ISIP223\UP_01.04_Nikolaeva_4ISIP223.csproj", "{C03C646E-B4B2-41D1-810E-471ED004C492}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShoesLibrary", "ShoesLibrary\ShoesLibrary.csproj", "{C7DDBB8B-0BB7-4EC1-B368-5F0C8ED9A679}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WSUniversalLib", "WSUniversalLib\WSUniversalLib.csproj", "{DA7140C2-8E94-4C4F-B6D4-FC5734598F98}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{C03C646E-B4B2-41D1-810E-471ED004C492}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C03C646E-B4B2-41D1-810E-471ED004C492}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C03C646E-B4B2-41D1-810E-471ED004C492}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7DDBB8B-0BB7-4EC1-B368-5F0C8ED9A679}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7DDBB8B-0BB7-4EC1-B368-5F0C8ED9A679}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7DDBB8B-0BB7-4EC1-B368-5F0C8ED9A679}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7DDBB8B-0BB7-4EC1-B368-5F0C8ED9A679}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA7140C2-8E94-4C4F-B6D4-FC5734598F98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA7140C2-8E94-4C4F-B6D4-FC5734598F98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA7140C2-8E94-4C4F-B6D4-FC5734598F98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA7140C2-8E94-4C4F-B6D4-FC5734598F98}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using ShoesLibrary;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,6 +15,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WSUniversalLib;
 
 namespace UP_01._04_Nikolaeva_4ISIP223.Pages
 {
@@ -48,6 +50,7 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
                 _product = new Product();
                 Title = "Добавление товара";
                 TxtBlckID.Visibility = Visibility.Collapsed;
+                BtnDelete.Visibility = Visibility.Collapsed;
 
             }
             DataContext = _product;
@@ -73,16 +76,14 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
                 var filePath = res.FileName;
                 var bitmap = new BitmapImage();
 
-                //using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                //{
-                    bitmap.BeginInit();
-                    bitmap.DecodePixelWidth = 300;
-                    bitmap.DecodePixelHeight = 200;
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    //bitmap.StreamSource = stream;
-                    bitmap.UriSource = new Uri(filePath);
-                    bitmap.EndInit();
-                //}
+                
+                bitmap.BeginInit();
+                bitmap.DecodePixelWidth = 300;
+                bitmap.DecodePixelHeight = 200;
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.UriSource = new Uri(filePath);
+                bitmap.EndInit();
+               
                 bitmap.Freeze();
 
                 _coverBitmap = bitmap;
@@ -108,14 +109,6 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
                     File.Delete(oldImgPath);
                 }
             }
-
-            //var encoder = new JpegBitmapEncoder();
-            //encoder.Frames.Add(BitmapFrame.Create(_coverBitmap));
-
-            //using (var stream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None))
-            //{
-            //    encoder.Save(stream);
-            //}
 
             File.Copy(_coverBitmap.UriSource.LocalPath, destPath, true);
         }
@@ -219,5 +212,34 @@ namespace UP_01._04_Nikolaeva_4ISIP223.Pages
                 MessageHelper.ShowError(ex.Message);
             }
         }
+
+        private void BtnCalculate_Click(object sender, RoutedEventArgs e)
+        {
+            if (!int.TryParse(TxrBoxCount.Text, out int count) || count <= 0)
+            {
+                MessageHelper.ShowWarning("Введите целое положительное число для количества закупаемого товара.");
+                return;
+            }
+
+            Calculation calc = new Calculation();
+            int result = calc.GetQuantityForOrder(
+                _product.ProductCategoryId,
+                _product.SupplierId,
+                count,
+                (float)_product.Price,
+                (float)_product.Discount
+            );
+
+            if (result == -1)
+            {
+                MessageHelper.ShowError("Невозможно выполнить расчет: проверьте категорию (1–3), поставщика (1–2), цену и скидку товара.");
+            }
+            else
+            {
+                MessageHelper.ShowInfo($"Необходимый объем закупки с учетом страхового запаса: {result} усл. ед.");
+            }
+        }
+
+        
     }
 }

@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ShoesLibrary;
 
 namespace UP_01._04_Nikolaeva_4ISIP223.Pages
 {

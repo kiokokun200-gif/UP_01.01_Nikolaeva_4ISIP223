@@ -67,7 +67,6 @@
     <Compile Include="Manufacturer.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="MessageHelper.cs" />
     <Compile Include="Model1.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -256,6 +255,16 @@
       <DependentUpon>Model1.edmx</DependentUpon>
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ShoesLibrary\ShoesLibrary.csproj">
+      <Project>{c7ddbb8b-0bb7-4ec1-b368-5f0c8ed9a679}</Project>
+      <Name>ShoesLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WSUniversalLib\WSUniversalLib.csproj">
+      <Project>{da7140c2-8e94-4c4f-b6d4-fc5734598f98}</Project>
+      <Name>WSUniversalLib</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -21,13 +21,12 @@ namespace UP_01._04_Nikolaeva_4ISIP223
                 string fullPath = Path.Combine(folder, fileName);
 
                 var bitmap = new BitmapImage();
-                using (var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                {
-                    bitmap.BeginInit();
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.StreamSource = stream;
-                    bitmap.EndInit();
-                }
+               
+                bitmap.BeginInit();
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.UriSource = new Uri(fullPath);
+                bitmap.EndInit();
+                
                 bitmap.Freeze();
                 return bitmap;
             }

@@ -36,6 +36,7 @@
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
             <TextBlock x:Name="TxtBlckID" Text="{Binding ID, StringFormat=ID: {0}}"  Grid.Column="0"   />
@@ -69,7 +70,7 @@
             <TextBox x:Name="TextBoxUnitMeasurement" Text="{Binding UnitOfMeasurement}" Width="200" Grid.Column="1" Grid.Row="7"  />
 
             <TextBlock Text="Количество на складе: " Grid.Column="0" Grid.Row="8"/>
-            <TextBox x:Name="TextBoxQuantityInStock" Text="{Binding QuntityInStock}" Width="200" Grid.Column="1" Grid.Row="8"  />
+            <TextBox x:Name="TextBoxQuantityInStock" Text="{Binding QuntityInStock}" Width="200" Grid.Column="1" Grid.Row="8"  PreviewTextInput="TextBoxDiscount_PreviewTextInput"/>
 
 
             <TextBlock Text="Действующая скидка: " Grid.Column="0" Grid.Row="9"/>
@@ -79,6 +80,14 @@
 
                 <Button x:Name="BtnSave" Content="Сохранить"   Width="200" Margin="10" Click="BtnSave_Click" Style="{StaticResource BtnAkcent}"/>
                 <Button x:Name="BtnDelete" Content="Удалить" Width="200" Margin="10" Click="BtnDelete_Click"/>
+            </StackPanel>
+            <StackPanel Grid.Row="11" >
+                <TextBlock Text="Рассчет закупки"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Количество закупки: " Margin="0 0 10 0"/>
+                    <TextBox x:Name="TxrBoxCount" Width="100" PreviewTextInput="TextBoxDiscount_PreviewTextInput"/>
+                </StackPanel>
+                <Button x:Name="BtnCalculate" Content="Рассчитать объем закупки"  Margin="10" Click="BtnCalculate_Click" />
             </StackPanel>
 
         </Grid>
